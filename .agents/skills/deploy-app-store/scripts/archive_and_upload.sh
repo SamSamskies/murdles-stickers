@@ -116,7 +116,7 @@ xcodebuild \
   -destination "generic/platform=iOS" \
   -archivePath "$ARCHIVE_PATH" \
   -allowProvisioningUpdates \
-  "${AUTH_ARGS[@]}" \
+  ${AUTH_ARGS[@]+"${AUTH_ARGS[@]}"} \
   archive
 
 if [[ "$MODE" == "upload" ]]; then
@@ -126,5 +126,5 @@ if [[ "$MODE" == "upload" ]]; then
     -exportOptionsPlist "$EXPORT_OPTIONS" \
     -exportPath "$EXPORT_PATH" \
     -allowProvisioningUpdates \
-    "${AUTH_ARGS[@]}"
+    ${AUTH_ARGS[@]+"${AUTH_ARGS[@]}"}
 fi
