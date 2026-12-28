@@ -72,7 +72,7 @@ Confirm `** BUILD SUCCEEDED **` and that `CFBundleShortVersionString`, `CFBundle
 
 #### Option A: Xcode Cloud (Automatic on Merge to `master`)
 
-This repository is linked to an Xcode Cloud `Default` workflow via `Murdles.xcodeproj/xcshareddata/xcodecloud/manifest.json`. Merging a pull request (or pushing) to `master` automatically triggers Xcode Cloud to build and upload the release.
+This repository is linked to an Xcode Cloud `Default` workflow via `Murdles.xcodeproj/xcshareddata/xcodecloud/manifest.json`. Pushing or merging a pull request to `master` automatically triggers the `Default` workflow, which currently runs **`Build - iOS`** (CI compile check). To make Xcode Cloud upload releases automatically, add an **Archive** action (Platform: **iOS**, Scheme: `Murdles StickerPackExtension`, Deployment Preparation: **App Store Connect**) in **Integrate → Manage Workflows… → Default**. Until that action is added, upload builds using **Option B** or **Option C**.
 
 #### Option B: CLI (`xcodebuild`)
 
@@ -100,10 +100,13 @@ Requires running outside a restricted sandbox (keychain + Apple network access),
 2. Create or select the matching iOS version (e.g., `1.3`) under **Distribution**.
 3. Attach the processed build and fill in **What's New in This Version**.
 4. Verify any required compliance fields (especially after multi-year gaps):
-   - **App Privacy** questionnaire and Privacy Policy URL
-   - **Age Rating** and **Export Compliance**
-   - **Screenshots** for currently required iPhone/iPad sizes (if prompted)
-   - **EU Trader Status** (if distributing in the EU)
+   - **App Privacy**: Privacy Policy URL is `https://github.com/SamSamskies/murdles-stickers/blob/master/PRIVACY.md` (from [PRIVACY.md](../../../PRIVACY.md)), and data collection is **"No, we do not collect data from this app"**.
+   - **Export Compliance**: `ITSAppUsesNonExemptEncryption` is set to `false` in `Murdles/Info.plist` so uploads clear Export Compliance automatically (if prompted manually, select **"None of the algorithms mentioned above"**).
+   - **Screenshots**: Ready-to-upload opaque 24-bit RGB PNGs (`hasAlpha: no`) are committed in [screenshots/](../../../screenshots):
+     - **iPhone with Dynamic Island (medium display) (`1206 × 2622`)**: `screenshots/iphone_01_imessage_chat.png`, `screenshots/iphone_02_sticker_pack.png`
+     - **13-inch iPad displays (`2064 × 2752`)**: `screenshots/ipad_13_01_imessage_chat.png`, `screenshots/ipad_13_02_sticker_pack.png`
+     - Upload each pair to **both** the main **Previews and Screenshots** section and the **iMessage App** section for its display size.
+   - **Age Rating** and **EU Trader Status** (if distributing in the EU).
 5. Click **Add for Review** → **Submit to App Review**. (For App Store Improvement Notices, approval of the new version automatically resolves the notice.)
 
 ### 7. Commit and Tag
